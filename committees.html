@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>02 Committees — OPUS MUN</title>
+    <meta
+      name="description"
+      content="Four sealed committee dossiers awaiting Phase 03 declassification — OPUS MUN in Sharqiyah, April 9–10, 2027."
+    />
+    <meta name="theme-color" content="#000000" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="02 Committees — OPUS MUN" />
+    <meta
+      property="og:description"
+      content="Four sealed committee dossiers • Sharqiyah, April 9–10, 2027"
+    />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Courier New, monospace' font-size='46' font-weight='bold' fill='%23fff'%3EO%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="opus-main.css" />
+
+    <noscript>
+      <style>
+        .reveal-item,
+        .scroll-reveal {
+          opacity: 1;
+          transform: none;
+        }
+        .chamber-drawer {
+          grid-template-rows: 1fr;
+          visibility: visible;
+        }
+        .sound-btn {
+          display: none;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link">[ SKIP TO CONTENT ]</a>
+
+    <div class="page-curtain" aria-hidden="true"></div>
+
+    <div class="spotlight-stage" aria-hidden="true">
+      <div class="spotlight-orb" id="spotlightOrb"></div>
+    </div>
+
+    <div class="static-grain" id="staticGrain" aria-hidden="true"></div>
+
+    <header class="top-bar reveal-item">
+      <div class="brand-cluster">
+        <a href="index.html" class="brand-mark">OPUS MUN</a>
+        <span class="edition-tag">
+          <span class="status-dot" aria-hidden="true"></span>
+          SHARQIYAH • APR 09–10, 2027
+        </span>
+      </div>
+
+      <div class="top-actions">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html" class="nav-btn">00 CHAMBER</a>
+          <a href="mandate.html" class="nav-btn">01 MANDATE</a>
+          <a href="committees.html" class="nav-btn" aria-current="page"
+            >02 COMMITTEES</a
+          >
+          <a href="timeline.html" class="nav-btn">03 TIMELINE</a>
+          <a href="secretariat.html" class="nav-btn">04 SECRETARIAT</a>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle-btn"
+          id="menuToggleBtn"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+        >
+          MENU
+        </button>
+
+        <button
+          type="button"
+          class="sound-btn"
+          id="soundBtn"
+          aria-pressed="false"
+          aria-label="Enable chamber audio"
+          title="Enable chamber audio"
+        >
+          <svg
+            class="icon-on"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg
+            class="icon-off"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav
+      class="mobile-nav-drawer"
+      id="mobileNavDrawer"
+      aria-label="Mobile navigation"
+    >
+      <p class="drawer-meta">SHARQIYAH • APR 09–10, 2027</p>
+      <a href="index.html" class="nav-btn">00 CHAMBER</a>
+      <a href="mandate.html" class="nav-btn">01 MANDATE</a>
+      <a href="committees.html" class="nav-btn" aria-current="page"
+        >02 COMMITTEES</a
+      >
+      <a href="timeline.html" class="nav-btn">03 TIMELINE</a>
+      <a href="secretariat.html" class="nav-btn">04 SECRETARIAT</a>
+    </nav>
+
+    <main
+      class="subpage-main"
+      id="mainContent"
+      tabindex="-1"
+      aria-labelledby="committeesHeading"
+    >
+      <div class="page-header reveal-item reveal-delay-1">
+        <div class="section-title-group">
+          <h1 class="page-heading" id="committeesHeading">
+            FOUR CHAMBERS.<br />SEALED UNTIL PHASE 03.
+          </h1>
+          <p class="section-sub">
+            Sharqiyah • April 9–10, 2027. Council titles, seat matrices, and
+            agendas stay withheld under Secretariat seal until
+            <a href="timeline.html" class="inline-link">Phase 03</a> so no
+            delegation gains an early research head start.
+          </p>
+        </div>
+
+        <div class="classified-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>SECRETARIAT SEAL // ACTIVE</span>
+        </div>
+      </div>
+
+      <section
+        class="committees-section"
+        aria-label="Sealed committee dossiers"
+      >
+        <div class="committee-grid" id="committeeGrid">
+          <!-- Dossier 01 -->
+          <article class="chamber-card scroll-reveal">
+            <button
+              type="button"
+              class="chamber-trigger"
+              id="chamberTrigger1"
+              aria-expanded="false"
+              aria-controls="chamberDrawer1"
+            >
+              <span class="chamber-top">
+                <span class="chamber-code">DOSSIER // 01-SHQ</span>
+                <span class="chamber-status">SEALED</span>
+              </span>
+              <span class="visually-hidden">Chamber 01 — Sealed dossier</span>
+              <span
+                class="redaction-strip chamber-abbr"
+                data-cipher="[ CHAMBER 01 // SEALED ]"
+                aria-hidden="true"
+                >[ CHAMBER 01 // SEALED ]</span
+              >
+              <span class="censor-block">
+                <span class="censor-bars" aria-hidden="true">
+                  <span class="censor-tape censor-w-lg"></span>
+                  <span class="censor-tape censor-w-md"></span>
+                </span>
+                <span class="chamber-name"
+                  >Council organ and country assignment matrix withheld until
+                  Phase 03 public release.</span
+                >
+              </span>
+              <span class="chamber-foot">
+                <span>INSPECT DOSSIER BRIEF</span>
+                <span class="chamber-plus" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <section
+              class="chamber-drawer"
+              id="chamberDrawer1"
+              aria-labelledby="chamberTrigger1"
+            >
+              <div class="chamber-drawer-inner">
+                <div class="chamber-details">
+                  <div class="chamber-spec-row">
+                    <span>COUNCIL CATEGORY</span><strong>TBA — Phase 03</strong>
+                  </div>
+                  <div class="chamber-spec-row">
+                    <span>DELEGATE CAPACITY</span
+                    ><strong>TBA — Phase 03</strong>
+                  </div>
+                  <p class="chamber-brief">
+                    Unseals with the Chamber 01 country matrix and committee
+                    mandate when delegate registration opens.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </article>
+
+          <!-- Dossier 02 -->
+          <article class="chamber-card scroll-reveal">
+            <button
+              type="button"
+              class="chamber-trigger"
+              id="chamberTrigger2"
+              aria-expanded="false"
+              aria-controls="chamberDrawer2"
+            >
+              <span class="chamber-top">
+                <span class="chamber-code">DOSSIER // 02-SHQ</span>
+                <span class="chamber-status">SEALED</span>
+              </span>
+              <span class="visually-hidden">Chamber 02 — Sealed dossier</span>
+              <span
+                class="redaction-strip chamber-abbr"
+                data-cipher="[ CHAMBER 02 // SEALED ]"
+                aria-hidden="true"
+                >[ CHAMBER 02 // SEALED ]</span
+              >
+              <span class="censor-block">
+                <span class="censor-bars" aria-hidden="true">
+                  <span class="censor-tape censor-w-md"></span>
+                  <span class="censor-tape censor-w-lg"></span>
+                </span>
+                <span class="chamber-name"
+                  >Agenda briefing and chair welcome letter locked for
+                  simultaneous distribution.</span
+                >
+              </span>
+              <span class="chamber-foot">
+                <span>INSPECT DOSSIER BRIEF</span>
+                <span class="chamber-plus" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <section
+              class="chamber-drawer"
+              id="chamberDrawer2"
+              aria-labelledby="chamberTrigger2"
+            >
+              <div class="chamber-drawer-inner">
+                <div class="chamber-details">
+                  <div class="chamber-spec-row">
+                    <span>COUNCIL CATEGORY</span><strong>TBA — Phase 03</strong>
+                  </div>
+                  <div class="chamber-spec-row">
+                    <span>DELEGATE CAPACITY</span
+                    ><strong>TBA — Phase 03</strong>
+                  </div>
+                  <p class="chamber-brief">
+                    Includes the full background study guide, scope of debate,
+                    and chair research questions upon Phase 03 publication.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </article>
+
+          <!-- Dossier 03 -->
+          <article class="chamber-card scroll-reveal">
+            <button
+              type="button"
+              class="chamber-trigger"
+              id="chamberTrigger3"
+              aria-expanded="false"
+              aria-controls="chamberDrawer3"
+            >
+              <span class="chamber-top">
+                <span class="chamber-code">DOSSIER // 03-SHQ</span>
+                <span class="chamber-status">SEALED</span>
+              </span>
+              <span class="visually-hidden">Chamber 03 — Sealed dossier</span>
+              <span
+                class="redaction-strip chamber-abbr"
+                data-cipher="[ CHAMBER 03 // SEALED ]"
+                aria-hidden="true"
+                >[ CHAMBER 03 // SEALED ]</span
+              >
+              <span class="censor-block">
+                <span class="censor-bars" aria-hidden="true">
+                  <span class="censor-tape censor-w-lg"></span>
+                  <span class="censor-tape censor-w-sm"></span>
+                </span>
+                <span class="chamber-name"
+                  >Procedural tier and position-paper submission rules pending
+                  official announcement.</span
+                >
+              </span>
+              <span class="chamber-foot">
+                <span>INSPECT DOSSIER BRIEF</span>
+                <span class="chamber-plus" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <section
+              class="chamber-drawer"
+              id="chamberDrawer3"
+              aria-labelledby="chamberTrigger3"
+            >
+              <div class="chamber-drawer-inner">
+                <div class="chamber-details">
+                  <div class="chamber-spec-row">
+                    <span>COUNCIL CATEGORY</span><strong>TBA — Phase 03</strong>
+                  </div>
+                  <div class="chamber-spec-row">
+                    <span>DELEGATE CAPACITY</span
+                    ><strong>TBA — Phase 03</strong>
+                  </div>
+                  <p class="chamber-brief">
+                    Publishes alongside the chamber rules of procedure and
+                    position-paper deadlines for assigned delegates.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </article>
+
+          <!-- Dossier 04 -->
+          <article class="chamber-card scroll-reveal">
+            <button
+              type="button"
+              class="chamber-trigger"
+              id="chamberTrigger4"
+              aria-expanded="false"
+              aria-controls="chamberDrawer4"
+            >
+              <span class="chamber-top">
+                <span class="chamber-code">DOSSIER // 04-SHQ</span>
+                <span class="chamber-status">SEALED</span>
+              </span>
+              <span class="visually-hidden">Chamber 04 — Sealed dossier</span>
+              <span
+                class="redaction-strip chamber-abbr"
+                data-cipher="[ CHAMBER 04 // SEALED ]"
+                aria-hidden="true"
+                >[ CHAMBER 04 // SEALED ]</span
+              >
+              <span class="censor-block">
+                <span class="censor-bars" aria-hidden="true">
+                  <span class="censor-tape censor-w-sm"></span>
+                  <span class="censor-tape censor-w-lg"></span>
+                </span>
+                <span class="chamber-name"
+                  >Floor format and school delegation allocation caps sealed
+                  under Secretariat review.</span
+                >
+              </span>
+              <span class="chamber-foot">
+                <span>INSPECT DOSSIER BRIEF</span>
+                <span class="chamber-plus" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <section
+              class="chamber-drawer"
+              id="chamberDrawer4"
+              aria-labelledby="chamberTrigger4"
+            >
+              <div class="chamber-drawer-inner">
+                <div class="chamber-details">
+                  <div class="chamber-spec-row">
+                    <span>COUNCIL CATEGORY</span><strong>TBA — Phase 03</strong>
+                  </div>
+                  <div class="chamber-spec-row">
+                    <span>DELEGATE CAPACITY</span
+                    ><strong>TBA — Phase 03</strong>
+                  </div>
+                  <p class="chamber-brief">
+                    Details seat distribution for school delegations and
+                    independent applicants when all four chambers unseal
+                    together.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </article>
+        </div>
+
+        <div class="dispatch-bar reveal-item reveal-delay-2">
+          <div class="dispatch-copy">
+            <h2 class="dispatch-heading">PHASE 03 DECLASSIFICATION DISPATCH</h2>
+            <p class="section-sub">
+              All four chambers unseal simultaneously. Register your school club
+              or individual email at
+              <span class="mono-address">opusmun.sa@gmail.com</span> to receive
+              the study guides as soon as
+              <a href="timeline.html" class="inline-link">Phase 03</a> opens.
+            </p>
+          </div>
+          <div class="dispatch-actions">
+            <a
+              class="btn-primary"
+              href="mailto:opusmun.sa@gmail.com?subject=OPUS%20MUN%202027%20%E2%80%94%20Phase%2003%20Declassification%20Alert&amp;body=Name%3A%20%0D%0ASchool%20or%20Institution%3A%20%0D%0ARole%20(Delegate%20%2F%20Faculty%20Advisor%20%2F%20Chair%20Applicant)%3A%20%0D%0AWhatsApp%20or%20Phone%3A%20"
+            >
+              <span class="bracket bracket-l" aria-hidden="true">[</span>
+              <span>REQUEST ALERT</span>
+              <span class="bracket bracket-r" aria-hidden="true">]</span>
+            </a>
+            <button
+              type="button"
+              class="btn-secondary"
+              data-copy-email="opusmun.sa@gmail.com"
+              data-copy-status="committeesCopyStatus"
+            >
+              COPY EMAIL
+            </button>
+            <p
+              class="visually-hidden"
+              id="committeesCopyStatus"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-pager">
+        <div class="pager-nav">
+          <a href="mandate.html" class="btn-secondary arrow-left">
+            <span class="arrow" aria-hidden="true">←</span>
+            <span>01 MANDATE</span>
+          </a>
+          <a href="timeline.html" class="btn-primary">
+            <span class="bracket bracket-l" aria-hidden="true">[</span>
+            <span>03 TIMELINE →</span>
+            <span class="bracket bracket-r" aria-hidden="true">]</span>
+          </a>
+        </div>
+        <div class="site-colophon">
+          <span>OPUS MUN // SHARQIYAH • APRIL 9–10, 2027</span>
+          <div class="colophon-links">
+            <a href="secretariat.html">SECRETARIAT</a>
+            <a href="teaser.html">ARCHIVE TEASER</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script src="opus-shell.js"></script>
+    <script>
+      (() => {
+        const { prefersReducedMotion, playUiTick } = window.OPUS;
+        const CIPHER_CHARS = "#X01/-=";
+        const allChamberCards = Array.from(
+          document.querySelectorAll(".chamber-card"),
+        );
+
+        function runCipherFlicker(el) {
+          if (!el || prefersReducedMotion || el.dataset.scrambling === "1")
+            return;
+          const target = el.dataset.cipher || "[ SEALED ]";
+          el.dataset.scrambling = "1";
+          el.style.minWidth = `${el.offsetWidth}px`;
+          let step = 0;
+          const totalSteps = 6;
+          const timer = setInterval(() => {
+            step++;
+            if (step >= totalSteps) {
+              clearInterval(timer);
+              el.textContent = target;
+              el.style.minWidth = "";
+              el.dataset.scrambling = "0";
+              return;
+            }
+            let out = "[ ";
+            for (let i = 2; i < target.length - 2; i++) {
+              const ch = target[i];
+              if (
+                ch === " " ||
+                ch === "/" ||
+                i - 2 < (step / totalSteps) * (target.length - 4)
+              ) {
+                out += ch;
+              } else {
+                out += CIPHER_CHARS[(Math.random() * CIPHER_CHARS.length) | 0];
+              }
+            }
+            el.textContent = out + " ]";
+          }, 32);
+        }
+
+        allChamberCards.forEach((card) => {
+          const trigger = card.querySelector(".chamber-trigger");
+          const abbr = card.querySelector(".chamber-abbr");
+
+          card.addEventListener("mouseenter", () => runCipherFlicker(abbr));
+          trigger.addEventListener("focus", () => runCipherFlicker(abbr));
+
+          trigger.addEventListener("click", () => {
+            playUiTick();
+            const willOpen = !card.classList.contains("expanded");
+            card.classList.toggle("expanded", willOpen);
+            trigger.setAttribute("aria-expanded", String(willOpen));
+            if (willOpen) runCipherFlicker(abbr);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

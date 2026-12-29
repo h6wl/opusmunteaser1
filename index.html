@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OPUS MUN — Sharqiyah • April 9–10, 2027</title>
+    <meta
+      name="description"
+      content="OPUS MUN — Model United Nations conference in Sharqiyah, April 9–10, 2027. Order in the chamber."
+    />
+    <meta name="theme-color" content="#000000" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="OPUS MUN — Order in the Chamber" />
+    <meta property="og:description" content="Sharqiyah • April 9–10, 2027" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Courier New, monospace' font-size='46' font-weight='bold' fill='%23fff'%3EO%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="opus-main.css" />
+
+    <noscript>
+      <style>
+        .preloader {
+          display: none;
+        }
+        .reveal-item {
+          opacity: 1;
+          transform: none;
+        }
+        .sound-btn,
+        #strikeBtn,
+        #interactionHint {
+          display: none;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body class="page-home">
+    <a href="#mainContent" class="skip-link">[ SKIP TO CONTENT ]</a>
+
+    <div class="page-curtain" aria-hidden="true"></div>
+
+    <div class="spotlight-stage" aria-hidden="true">
+      <div class="spotlight-orb" id="spotlightOrb"></div>
+    </div>
+
+    <div class="static-grain" id="staticGrain" aria-hidden="true"></div>
+
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <span class="preloader-label">CONVENING THE CHAMBER</span>
+      <div class="preloader-track">
+        <div class="preloader-bar" id="preloaderBar"></div>
+      </div>
+    </div>
+
+    <!-- 3D wireframe gavel canvas; the inline SVG below is the fallback when WebGL or JS is unavailable -->
+    <div class="canvas-wrap" id="canvasWrap" aria-hidden="true">
+      <canvas class="gavel-canvas" id="gavelCanvas"></canvas>
+
+      <svg
+        class="gavel-fallback"
+        viewBox="0 0 520 380"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <g stroke="#3d3d3d" stroke-width="1">
+          <ellipse cx="195" cy="282" rx="112" ry="30" stroke-dasharray="4 4" />
+          <ellipse cx="195" cy="282" rx="142" ry="38" stroke-dasharray="2 6" />
+        </g>
+        <g stroke="#d8d8d8" stroke-width="1.2">
+          <ellipse cx="195" cy="264" rx="76" ry="20" fill="#060606" />
+          <path d="M119 264v14c0 11 34 20 76 20s76-9 76-20v-14" />
+          <ellipse cx="195" cy="256" rx="64" ry="16" fill="#060606" />
+        </g>
+        <g
+          transform="translate(215, 138) rotate(-22)"
+          stroke="#ececec"
+          stroke-width="1.25"
+        >
+          <rect x="-20" y="-68" width="40" height="136" rx="6" fill="#060606" />
+          <line x1="-20" y1="-38" x2="20" y2="-38" stroke="#7a7a7a" />
+          <line x1="-20" y1="38" x2="20" y2="38" stroke="#7a7a7a" />
+          <ellipse cx="0" cy="-68" rx="22" ry="7" fill="#060606" />
+          <ellipse cx="0" cy="68" rx="22" ry="7" fill="#060606" />
+          <path
+            d="M20 -8 L215 -11 C228 -11 232 11 215 11 L20 8 Z"
+            fill="#060606"
+          />
+          <ellipse cx="222" cy="0" rx="6" ry="13" fill="#060606" />
+        </g>
+      </svg>
+    </div>
+
+    <header class="top-bar reveal-item">
+      <div class="brand-cluster">
+        <a href="index.html" class="brand-mark">OPUS MUN</a>
+        <span class="edition-tag">
+          <span class="status-dot" aria-hidden="true"></span>
+          SHARQIYAH • APR 09–10, 2027
+        </span>
+      </div>
+
+      <div class="top-actions">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html" class="nav-btn" aria-current="page"
+            >00 CHAMBER</a
+          >
+          <a href="mandate.html" class="nav-btn">01 MANDATE</a>
+          <a href="committees.html" class="nav-btn">02 COMMITTEES</a>
+          <a href="timeline.html" class="nav-btn">03 TIMELINE</a>
+          <a href="secretariat.html" class="nav-btn">04 SECRETARIAT</a>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle-btn"
+          id="menuToggleBtn"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+        >
+          MENU
+        </button>
+
+        <button
+          type="button"
+          class="sound-btn"
+          id="soundBtn"
+          aria-pressed="false"
+          aria-label="Enable chamber audio"
+          title="Enable chamber audio"
+        >
+          <svg
+            class="icon-on"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg
+            class="icon-off"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav
+      class="mobile-nav-drawer"
+      id="mobileNavDrawer"
+      aria-label="Mobile navigation"
+    >
+      <p class="drawer-meta">SHARQIYAH • APR 09–10, 2027</p>
+      <a href="index.html" class="nav-btn" aria-current="page">00 CHAMBER</a>
+      <a href="mandate.html" class="nav-btn">01 MANDATE</a>
+      <a href="committees.html" class="nav-btn">02 COMMITTEES</a>
+      <a href="timeline.html" class="nav-btn">03 TIMELINE</a>
+      <a href="secretariat.html" class="nav-btn">04 SECRETARIAT</a>
+    </nav>
+
+    <main
+      class="hero-screen"
+      id="mainContent"
+      tabindex="-1"
+      aria-labelledby="heroHeading"
+    >
+      <div class="hero-hit-zone" id="heroHitZone" aria-hidden="true"></div>
+
+      <div class="stage-grid">
+        <div class="hero-copy reveal-item reveal-delay-1">
+          <h1 id="heroHeading">ORDER IN<br />THE CHAMBER.</h1>
+          <p class="lede">
+            Edition I convenes in Sharqiyah on April 9–10, 2027 for two days of
+            parliamentary debate and resolution drafting.
+          </p>
+          <div class="cta-row">
+            <a href="mandate.html" class="btn-primary">
+              <span class="bracket bracket-l" aria-hidden="true">[</span>
+              <span>ENTER THE MANDATE</span>
+              <span class="bracket bracket-r" aria-hidden="true">]</span>
+            </a>
+            <button type="button" class="btn-secondary" id="strikeBtn">
+              <span id="strikeLabel">CALL TO ORDER</span>
+            </button>
+          </div>
+          <p class="visually-hidden" id="strikeStatus" role="status"></p>
+        </div>
+      </div>
+
+      <footer class="bottom-bar reveal-item reveal-delay-2">
+        <span class="hero-baseline-tag">SHARQIYAH • EASTERN PROVINCE, KSA</span>
+        <span class="hint" id="interactionHint"
+          >CLICK THE GAVEL OR PRESS SPACE TO STRIKE</span
+        >
+        <a href="committees.html" class="hint hint-link">
+          INSPECT SEALED CHAMBERS <span aria-hidden="true">→</span>
+        </a>
+      </footer>
+    </main>
+
+    <script src="opus-shell.js"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+      integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+      defer
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+      defer
+    ></script>
+
+    <script>
+      (() => {
+        const {
+          prefersReducedMotion,
+          isTouchDevice,
+          pointerState,
+          playGavelStrikeSound,
+        } = window.OPUS;
+
+        const preloader = document.getElementById("preloader");
+        const preloaderBar = document.getElementById("preloaderBar");
+        const heroHitZone = document.getElementById("heroHitZone");
+        const canvas = document.getElementById("gavelCanvas");
+        const strikeBtn = document.getElementById("strikeBtn");
+        const strikeLabel = document.getElementById("strikeLabel");
+        const strikeStatus = document.getElementById("strikeStatus");
+        const interactionHint = document.getElementById("interactionHint");
+
+        if (isTouchDevice) {
+          interactionHint.textContent = "TAP THE GAVEL TO STRIKE";
+        }
+
+        // Intro curtain: plays once per browser session, never blocks on the CDN scripts
+        let seenIntro = false;
+        try {
+          seenIntro = sessionStorage.getItem("opus_intro_seen") === "1";
+        } catch {
+          /* storage blocked */
+        }
+
+        function finishPreloader() {
+          preloaderBar.style.transform = "scaleX(1)";
+          try {
+            sessionStorage.setItem("opus_intro_seen", "1");
+          } catch {
+            /* storage blocked */
+          }
+          setTimeout(
+            () => {
+              preloader.classList.add("done");
+              document.body.classList.add("ready");
+            },
+            prefersReducedMotion || seenIntro ? 0 : 190,
+          );
+        }
+
+        if (prefersReducedMotion || seenIntro) {
+          finishPreloader();
+        } else {
+          let loadPct = 0;
+          const tick = setInterval(() => {
+            loadPct = Math.min(
+              100,
+              loadPct + Math.floor(24 + Math.random() * 26),
+            );
+            preloaderBar.style.transform = `scaleX(${loadPct / 100})`;
+            if (loadPct >= 100) {
+              clearInterval(tick);
+              finishPreloader();
+            }
+          }, 52);
+        }
+
+        // Strike feedback works even when WebGL, GSAP or motion is unavailable
+        let animateStrike = null;
+        let feedbackTimer = 0;
+
+        function strikeGavel() {
+          strikeBtn.classList.add("striking");
+          setTimeout(() => strikeBtn.classList.remove("striking"), 180);
+
+          if (animateStrike) {
+            animateStrike();
+          } else {
+            playGavelStrikeSound();
+          }
+
+          strikeLabel.textContent = "ORDER.";
+          strikeStatus.textContent = "";
+          requestAnimationFrame(() => {
+            strikeStatus.textContent = "Gavel struck. Order in the chamber.";
+          });
+          clearTimeout(feedbackTimer);
+          feedbackTimer = setTimeout(() => {
+            strikeLabel.textContent = "CALL TO ORDER";
+          }, 1200);
+        }
+
+        strikeBtn.addEventListener("click", strikeGavel);
+
+        window.addEventListener("keydown", (e) => {
+          const tag =
+            (document.activeElement && document.activeElement.tagName) || "";
+          const onInteractive =
+            tag === "BUTTON" || tag === "A" || tag === "INPUT";
+          if (e.key === " " && !onInteractive) {
+            e.preventDefault();
+            strikeGavel();
+          }
+        });
+
+        // Deferred CDN scripts have run (or failed) by DOMContentLoaded
+        window.addEventListener("DOMContentLoaded", setupScene);
+
+        function setupScene() {
+          if (typeof THREE === "undefined") {
+            interactionHint.hidden = true;
+            return;
+          }
+
+          let renderer;
+          try {
+            renderer = new THREE.WebGLRenderer({
+              canvas,
+              antialias: true,
+              alpha: true,
+              stencil: false,
+              powerPreference: "high-performance",
+            });
+          } catch {
+            interactionHint.hidden = true;
+            return;
+          }
+
+          document.body.classList.add("webgl-ready");
+          let viewportW = Math.max(1, window.innerWidth);
+          let viewportH = Math.max(1, window.innerHeight);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+          renderer.setSize(viewportW, viewportH);
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(
+            34,
+            viewportW / viewportH,
+            0.1,
+            60,
+          );
+          camera.position.set(0, 0.35, 8.8);
+
+          const occluderMat = new THREE.MeshBasicMaterial({
+            color: 0x030303,
+            polygonOffset: true,
+            polygonOffsetFactor: 2,
+            polygonOffsetUnits: 2,
+          });
+
+          const fineWireMat = new THREE.LineBasicMaterial({
+            color: 0x3f3f3f,
+            transparent: true,
+            opacity: 0.45,
+          });
+
+          const boldEdgeMat = new THREE.LineBasicMaterial({
+            color: 0xeaeaea,
+            transparent: true,
+            opacity: 0.92,
+          });
+
+          const accentRingMat = new THREE.LineBasicMaterial({
+            color: 0xffffff,
+            transparent: true,
+            opacity: 0.96,
+          });
+
+          const solidHitMeshes = [];
+
+          function pushCircleSegments(targetArr, radius, yPos, segments) {
+            let prevX = radius;
+            let prevZ = 0;
+            for (let i = 1; i <= segments; i++) {
+              const a = (i / segments) * Math.PI * 2;
+              const nx = Math.cos(a) * radius;
+              const nz = Math.sin(a) * radius;
+              targetArr.push(prevX, yPos, prevZ, nx, yPos, nz);
+              prevX = nx;
+              prevZ = nz;
+            }
+          }
+
+          function buildBatchedLatheCad(
+            points,
+            radialSegs = 36,
+            meridianCount = 14,
+            sharpSet = new Set(),
+            accentSet = new Set(),
+          ) {
+            const group = new THREE.Group();
+            const latheGeo = new THREE.LatheGeometry(points, radialSegs);
+            const solidMesh = new THREE.Mesh(latheGeo, occluderMat);
+            group.add(solidMesh);
+            solidHitMeshes.push(solidMesh);
+
+            const fineVerts = [];
+            const boldVerts = [];
+            const accentVerts = [];
+
+            for (let m = 0; m < meridianCount; m++) {
+              const a = (m / meridianCount) * Math.PI * 2;
+              const c = Math.cos(a);
+              const s = Math.sin(a);
+              for (let j = 0; j < points.length - 1; j++) {
+                const p0 = points[j];
+                const p1 = points[j + 1];
+                fineVerts.push(
+                  p0.x * c,
+                  p0.y,
+                  p0.x * s,
+                  p1.x * c,
+                  p1.y,
+                  p1.x * s,
+                );
+              }
+            }
+
+            for (let j = 0; j < points.length; j++) {
+              const r = points[j].x;
+              if (r < 0.025) continue;
+              if (accentSet.has(j))
+                pushCircleSegments(accentVerts, r, points[j].y, radialSegs);
+              else if (sharpSet.has(j))
+                pushCircleSegments(boldVerts, r, points[j].y, radialSegs);
+              else pushCircleSegments(fineVerts, r, points[j].y, radialSegs);
+            }
+
+            if (fineVerts.length) {
+              const g = new THREE.BufferGeometry();
+              g.setAttribute(
+                "position",
+                new THREE.Float32BufferAttribute(fineVerts, 3),
+              );
+              group.add(new THREE.LineSegments(g, fineWireMat));
+            }
+            if (boldVerts.length) {
+              const g = new THREE.BufferGeometry();
+              g.setAttribute(
+                "position",
+                new THREE.Float32BufferAttribute(boldVerts, 3),
+              );
+              group.add(new THREE.LineSegments(g, boldEdgeMat));
+            }
+            if (accentVerts.length) {
+              const g = new THREE.BufferGeometry();
+              g.setAttribute(
+                "position",
+                new THREE.Float32BufferAttribute(accentVerts, 3),
+              );
+              group.add(new THREE.LineSegments(g, accentRingMat));
+            }
+
+            return group;
+          }
+
+          const stageRoot = new THREE.Group();
+          scene.add(stageRoot);
+
+          const BASE_YAW = -0.42;
+          const BASE_PITCH = 0.18;
+
+          const specimenGroup = new THREE.Group();
+          specimenGroup.position.set(0, -0.22, 0);
+          specimenGroup.rotation.set(BASE_PITCH, BASE_YAW, 0);
+          stageRoot.add(specimenGroup);
+
+          // 1. Sound block
+          const blockGroup = new THREE.Group();
+          blockGroup.position.set(-0.85, -0.8, 0);
+          specimenGroup.add(blockGroup);
+
+          const blockPts = [
+            new THREE.Vector2(0.0, 0.015),
+            new THREE.Vector2(0.42, 0.012),
+            new THREE.Vector2(0.76, 0.0),
+            new THREE.Vector2(0.8, -0.03),
+            new THREE.Vector2(0.8, -0.14),
+            new THREE.Vector2(0.75, -0.17),
+            new THREE.Vector2(0.75, -0.23),
+            new THREE.Vector2(0.94, -0.27),
+            new THREE.Vector2(0.98, -0.32),
+            new THREE.Vector2(0.98, -0.44),
+            new THREE.Vector2(1.05, -0.48),
+            new THREE.Vector2(1.05, -0.55),
+            new THREE.Vector2(0.0, -0.55),
+          ];
+          const blockMesh = buildBatchedLatheCad(
+            blockPts,
+            44,
+            18,
+            new Set([3, 4, 7, 8, 9, 10, 11]),
+            new Set([2]),
+          );
+          blockGroup.add(blockMesh);
+
+          const orbitGroup = new THREE.Group();
+          orbitGroup.position.y = -0.52;
+          blockGroup.add(orbitGroup);
+
+          const orbitVerts = [];
+          for (let i = 0; i < 72; i++) {
+            const a0 = (i / 72) * Math.PI * 2;
+            const a1 = ((i + 0.55) / 72) * Math.PI * 2;
+            orbitVerts.push(
+              Math.cos(a0) * 1.52,
+              0,
+              Math.sin(a0) * 1.52,
+              Math.cos(a1) * 1.52,
+              0,
+              Math.sin(a1) * 1.52,
+            );
+          }
+          for (let i = 0; i < 36; i++) {
+            const a = (i / 36) * Math.PI * 2;
+            const innerR = i % 3 === 0 ? 1.38 : 1.44;
+            orbitVerts.push(
+              Math.cos(a) * innerR,
+              0,
+              Math.sin(a) * innerR,
+              Math.cos(a) * 1.5,
+              0,
+              Math.sin(a) * 1.5,
+            );
+          }
+          const orbitGeo = new THREE.BufferGeometry();
+          orbitGeo.setAttribute(
+            "position",
+            new THREE.Float32BufferAttribute(orbitVerts, 3),
+          );
+          orbitGroup.add(
+            new THREE.LineSegments(
+              orbitGeo,
+              new THREE.LineBasicMaterial({
+                color: 0x606060,
+                transparent: true,
+                opacity: 0.62,
+              }),
+            ),
+          );
+
+          const rippleGeo = new THREE.RingGeometry(0.72, 0.77, 56);
+          rippleGeo.rotateX(-Math.PI / 2);
+          const rippleMat = new THREE.MeshBasicMaterial({
+            color: 0xffffff,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0,
+          });
+          const rippleMesh = new THREE.Mesh(rippleGeo, rippleMat);
+          rippleMesh.position.y = 0.012;
+          blockGroup.add(rippleMesh);
+
+          const rippleEchoMat = new THREE.MeshBasicMaterial({
+            color: 0xb8b8b8,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0,
+          });
+          const rippleEchoMesh = new THREE.Mesh(rippleGeo, rippleEchoMat);
+          rippleEchoMesh.position.y = 0.01;
+          blockGroup.add(rippleEchoMesh);
+
+          // 2. Ceremonial gavel
+          const REST_ANGLE = -0.38;
+          const wristPivot = new THREE.Group();
+          wristPivot.position.set(1.55, 0.25, 0);
+          wristPivot.rotation.z = REST_ANGLE;
+          specimenGroup.add(wristPivot);
+
+          const handlePts = [
+            new THREE.Vector2(0.0, -0.34),
+            new THREE.Vector2(0.16, -0.32),
+            new THREE.Vector2(0.24, -0.25),
+            new THREE.Vector2(0.22, -0.18),
+            new THREE.Vector2(0.15, -0.1),
+            new THREE.Vector2(0.21, 0.18),
+            new THREE.Vector2(0.235, 0.52),
+            new THREE.Vector2(0.2, 0.95),
+            new THREE.Vector2(0.15, 1.45),
+            new THREE.Vector2(0.135, 1.82),
+            new THREE.Vector2(0.19, 1.96),
+            new THREE.Vector2(0.22, 2.02),
+            new THREE.Vector2(0.155, 2.08),
+            new THREE.Vector2(0.155, 2.42),
+            new THREE.Vector2(0.0, 2.42),
+          ];
+          const handleMesh = buildBatchedLatheCad(
+            handlePts,
+            28,
+            12,
+            new Set([2, 6, 10, 12, 13]),
+            new Set([11]),
+          );
+          handleMesh.rotation.z = Math.PI / 2;
+          wristPivot.add(handleMesh);
+
+          const malletRoot = new THREE.Group();
+          malletRoot.position.set(-2.4, 0, 0);
+          wristPivot.add(malletRoot);
+
+          const fullMalletPts = [
+            new THREE.Vector2(0.0, -1.05),
+            new THREE.Vector2(0.24, -1.045),
+            new THREE.Vector2(0.46, -1.02),
+            new THREE.Vector2(0.51, -0.98),
+            new THREE.Vector2(0.51, -0.85),
+            new THREE.Vector2(0.45, -0.8),
+            new THREE.Vector2(0.45, -0.74),
+            new THREE.Vector2(0.39, -0.605),
+            new THREE.Vector2(0.44, -0.605),
+            new THREE.Vector2(0.44, -0.475),
+            new THREE.Vector2(0.39, -0.475),
+            new THREE.Vector2(0.42, -0.28),
+            new THREE.Vector2(0.49, -0.24),
+            new THREE.Vector2(0.49, 0.24),
+            new THREE.Vector2(0.42, 0.28),
+            new THREE.Vector2(0.39, 0.475),
+            new THREE.Vector2(0.44, 0.475),
+            new THREE.Vector2(0.44, 0.605),
+            new THREE.Vector2(0.39, 0.605),
+            new THREE.Vector2(0.45, 0.74),
+            new THREE.Vector2(0.45, 0.8),
+            new THREE.Vector2(0.51, 0.85),
+            new THREE.Vector2(0.51, 0.98),
+            new THREE.Vector2(0.46, 1.02),
+            new THREE.Vector2(0.24, 1.045),
+            new THREE.Vector2(0.0, 1.05),
+          ];
+          malletRoot.add(
+            buildBatchedLatheCad(
+              fullMalletPts,
+              36,
+              16,
+              new Set([2, 3, 5, 6, 11, 14, 19, 20, 22, 23]),
+              new Set([4, 8, 9, 12, 13, 16, 17, 21]),
+            ),
+          );
+
+          const dustCount = 40;
+          const dustPos = new Float32Array(dustCount * 3);
+          for (let i = 0; i < dustCount; i++) {
+            dustPos[i * 3] = (Math.random() - 0.5) * 9;
+            dustPos[i * 3 + 1] = (Math.random() - 0.5) * 5.5;
+            dustPos[i * 3 + 2] = (Math.random() - 0.5) * 4.5;
+          }
+          const dustGeo = new THREE.BufferGeometry();
+          dustGeo.setAttribute(
+            "position",
+            new THREE.BufferAttribute(dustPos, 3),
+          );
+          const dustPoints = new THREE.Points(
+            dustGeo,
+            new THREE.PointsMaterial({
+              color: 0x9a9a9a,
+              size: 0.028,
+              transparent: true,
+              opacity: 0.42,
+            }),
+          );
+          scene.add(dustPoints);
+
+          function updateResponsiveFraming() {
+            viewportW = Math.max(1, window.innerWidth);
+            viewportH = Math.max(1, window.innerHeight);
+            camera.aspect = viewportW / viewportH;
+
+            if (viewportW > 1100) {
+              stageRoot.position.set(0.88, 0.04, 0);
+              stageRoot.scale.setScalar(1.0);
+              camera.position.z = 8.6;
+            } else if (viewportW > 860) {
+              stageRoot.position.set(0.72, 0.02, 0);
+              stageRoot.scale.setScalar(0.88);
+              camera.position.z = 9.2;
+            } else {
+              stageRoot.position.set(0.16, -0.5, 0);
+              stageRoot.scale.setScalar(viewportW < 480 ? 0.72 : 0.82);
+              camera.position.z = 9.8;
+            }
+            camera.updateProjectionMatrix();
+            renderer.setSize(viewportW, viewportH);
+          }
+          updateResponsiveFraming();
+          window.addEventListener("resize", updateResponsiveFraming);
+
+          // Gavel strike + dual shockwave choreography
+          let isStriking = false;
+
+          function triggerGavelStrike() {
+            if (isStriking) return;
+            isStriking = true;
+
+            if (typeof gsap === "undefined" || prefersReducedMotion) {
+              playGavelStrikeSound();
+              isStriking = false;
+              return;
+            }
+
+            const tl = gsap.timeline({
+              onComplete: () => {
+                isStriking = false;
+              },
+            });
+
+            tl.to(wristPivot.rotation, {
+              z: -0.64,
+              duration: 0.21,
+              ease: "power2.out",
+            })
+              .to(wristPivot.rotation, {
+                z: 0.0,
+                duration: 0.11,
+                ease: "power4.in",
+                onComplete: () => {
+                  playGavelStrikeSound();
+
+                  gsap.killTweensOf([
+                    rippleMesh.scale,
+                    rippleMat,
+                    rippleEchoMesh.scale,
+                    rippleEchoMat,
+                  ]);
+                  rippleMesh.scale.set(0.85, 0.85, 0.85);
+                  rippleMat.opacity = 0.96;
+                  gsap.to(rippleMesh.scale, {
+                    x: 2.45,
+                    y: 2.45,
+                    z: 2.45,
+                    duration: 0.68,
+                    ease: "power2.out",
+                  });
+                  gsap.to(rippleMat, {
+                    opacity: 0,
+                    duration: 0.68,
+                    ease: "power2.out",
+                  });
+
+                  rippleEchoMesh.scale.set(0.85, 0.85, 0.85);
+                  rippleEchoMat.opacity = 0.65;
+                  gsap.to(rippleEchoMesh.scale, {
+                    x: 2.85,
+                    y: 2.85,
+                    z: 2.85,
+                    duration: 0.9,
+                    delay: 0.08,
+                    ease: "power2.out",
+                  });
+                  gsap.to(rippleEchoMat, {
+                    opacity: 0,
+                    duration: 0.9,
+                    delay: 0.08,
+                    ease: "power2.out",
+                  });
+
+                  gsap.fromTo(
+                    blockMesh.position,
+                    { y: -0.05 },
+                    { y: 0, duration: 0.3, ease: "elastic.out(1.2, 0.4)" },
+                  );
+                },
+              })
+              .to(wristPivot.rotation, {
+                z: -0.16,
+                duration: 0.13,
+                ease: "power2.out",
+              })
+              .to(wristPivot.rotation, {
+                z: REST_ANGLE,
+                duration: 0.44,
+                ease: "back.out(1.4)",
+              });
+          }
+
+          animateStrike = triggerGavelStrike;
+
+          const raycaster = new THREE.Raycaster();
+          const ndc = new THREE.Vector2();
+
+          heroHitZone.addEventListener("click", (e) => {
+            ndc.x = (e.clientX / viewportW) * 2 - 1;
+            ndc.y = -(e.clientY / viewportH) * 2 + 1;
+            raycaster.setFromCamera(ndc, camera);
+            if (raycaster.intersectObjects(solidHitMeshes, false).length > 0) {
+              strikeGavel();
+            }
+          });
+
+          let hoverTick = 0;
+          let hoveringGavel = false;
+
+          if (!isTouchDevice) {
+            heroHitZone.addEventListener(
+              "pointermove",
+              (e) => {
+                hoverTick++;
+                if (hoverTick % 4 !== 0) return;
+                ndc.x = (e.clientX / viewportW) * 2 - 1;
+                ndc.y = -(e.clientY / viewportH) * 2 + 1;
+                raycaster.setFromCamera(ndc, camera);
+                const hit =
+                  raycaster.intersectObjects(solidHitMeshes, false).length > 0;
+                if (hit !== hoveringGavel) {
+                  hoveringGavel = hit;
+                  heroHitZone.classList.toggle("hovering-gavel", hit);
+                  fineWireMat.opacity = hit ? 0.6 : 0.45;
+                }
+              },
+              { passive: true },
+            );
+          }
+
+          if (typeof gsap !== "undefined" && !prefersReducedMotion) {
+            gsap.from(specimenGroup.scale, {
+              x: 0.84,
+              y: 0.84,
+              z: 0.84,
+              duration: 1.25,
+              delay: 0.12,
+              ease: "power3.out",
+            });
+            gsap.from(wristPivot.rotation, {
+              z: -0.75,
+              duration: 1.2,
+              delay: 0.18,
+              ease: "power3.out",
+            });
+          }
+
+          const clockStart = performance.now();
+          let rafId = 0;
+
+          function animate(now) {
+            if (document.hidden) {
+              rafId = 0;
+              return;
+            }
+            rafId = requestAnimationFrame(animate);
+
+            const elapsed = (now - clockStart) * 0.001;
+            const targetYaw = BASE_YAW + pointerState.normX * 0.09;
+            const targetPitch = BASE_PITCH + pointerState.normY * 0.055;
+
+            specimenGroup.rotation.y +=
+              (targetYaw - specimenGroup.rotation.y) * 0.08;
+            specimenGroup.rotation.x +=
+              (targetPitch - specimenGroup.rotation.x) * 0.08;
+
+            if (!prefersReducedMotion) {
+              specimenGroup.position.y =
+                -0.22 + Math.sin(elapsed * 1.15) * 0.045;
+              orbitGroup.rotation.y = elapsed * 0.08;
+              dustPoints.rotation.y = elapsed * 0.02;
+            }
+
+            renderer.render(scene, camera);
+          }
+
+          document.addEventListener("visibilitychange", () => {
+            if (!document.hidden && !rafId) {
+              rafId = requestAnimationFrame(animate);
+            }
+          });
+
+          rafId = requestAnimationFrame(animate);
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OPUS MUN — Archive Teaser</title>
+    <meta
+      name="description"
+      content="OPUS MUN — Model United Nations conference in Sharqiyah, April 9–10, 2027. Original CRT teaser."
+    />
+    <meta name="theme-color" content="#000000" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="OPUS MUN — Archive Teaser" />
+    <meta property="og:description" content="Sharqiyah • April 9–10, 2027" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Courier New, monospace' font-size='46' font-weight='bold' fill='%23fff'%3EO%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <noscript>
+      <style>
+        .entry-screen,
+        .sound-toggle {
+          display: none;
+        }
+        .teaser-box > * {
+          opacity: 1;
+          visibility: visible;
+        }
+        .typewriter-text::after {
+          content: "Order in the chamber.";
+          animation: none;
+        }
+        .chamber-cta-wrap {
+          opacity: 1;
+        }
+      </style>
+    </noscript>
+  </head>
+
+  <body>
+    <div class="teaser-grain" id="teaserGrain" aria-hidden="true"></div>
+
+    <button type="button" class="entry-screen" id="entryScreen">
+      <span class="unfold-text" id="unfoldText">[ click here to unfold ]</span>
+      <span class="visually-hidden">OPUS MUN archive teaser</span>
+    </button>
+
+    <main class="teaser-box" id="teaserBox" tabindex="-1">
+      <span class="hud-top">SHARQIYAH • APR 09–10, 2027</span>
+
+      <div class="center-content">
+        <h1>OPUS MUN</h1>
+        <p class="subtitle">
+          <span class="visually-hidden">Order in the chamber.</span>
+          <span
+            class="typewriter-text"
+            id="typewriterText"
+            aria-hidden="true"
+          ></span>
+        </p>
+        <div class="chamber-cta-wrap" id="chamberCtaWrap">
+          <a href="index.html" class="enter-chamber-btn"
+            >[ ENTER THE CHAMBER → ]</a
+          >
+        </div>
+      </div>
+
+      <footer class="contacts">
+        <a
+          class="contact"
+          href="https://wa.me/966539577357"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="contact-role">Secretary-General</span>
+          <span class="contact-name">Zain Hassan</span>
+          <span class="contact-detail"
+            >+966 53 957 7357 <span aria-hidden="true">↗</span></span
+          >
+        </a>
+
+        <a
+          class="contact"
+          href="https://wa.me/966552427564"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="contact-role">Deputy Secretary-General</span>
+          <span class="contact-name">Mohammed Maghribi</span>
+          <span class="contact-detail"
+            >+966 55 242 7564 <span aria-hidden="true">↗</span></span
+          >
+        </a>
+
+        <div class="contact">
+          <span class="contact-role">Enquiries</span>
+          <a class="contact-name" href="mailto:opusmun.sa@gmail.com"
+            >opusmun.sa@gmail.com</a
+          >
+          <a
+            class="contact-detail"
+            href="https://www.instagram.com/opusmun.sa/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >@opusmun.sa <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </footer>
+    </main>
+
+    <button
+      class="sound-toggle"
+      id="soundToggle"
+      type="button"
+      aria-pressed="false"
+      aria-label="Enable static TV audio"
+      title="Enable static TV audio"
+    >
+      <svg
+        class="sound-icon icon-sound-on"
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg
+        class="sound-icon icon-sound-off"
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+
+    <script>
+      (() => {
+        const entryScreen = document.getElementById("entryScreen");
+        const unfoldText = document.getElementById("unfoldText");
+        const teaserBox = document.getElementById("teaserBox");
+        const typewriterText = document.getElementById("typewriterText");
+        const chamberCtaWrap = document.getElementById("chamberCtaWrap");
+        const soundToggle = document.getElementById("soundToggle");
+        const teaserGrain = document.getElementById("teaserGrain");
+
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        // Pre-baked 128x128 monochrome static grain tile (avoids live SVG feTurbulence overhead)
+        if (teaserGrain) {
+          try {
+            const tile = document.createElement("canvas");
+            tile.width = 128;
+            tile.height = 128;
+            const ctx = tile.getContext("2d");
+            if (ctx) {
+              const img = ctx.createImageData(128, 128);
+              const d = img.data;
+              for (let i = 0; i < d.length; i += 4) {
+                const v = (Math.random() * 255) | 0;
+                d[i] = v;
+                d[i + 1] = v;
+                d[i + 2] = v;
+                d[i + 3] = 255;
+              }
+              ctx.putImageData(img, 0, 0);
+              teaserGrain.style.backgroundImage = `url(${tile.toDataURL("image/png")})`;
+            }
+          } catch {
+            // Canvas unavailable: grain layer stays empty
+          }
+        }
+
+        // Keep underlying controls out of Tab order until unfolded
+        teaserBox.inert = true;
+        soundToggle.inert = true;
+
+        if (window.matchMedia("(hover: none)").matches) {
+          unfoldText.textContent = "[ tap here to unfold ]";
+        }
+
+        // Web Audio: CRT static + typewriter key clicks, synced with main-site session preference
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+        let masterGain = null;
+        let clickBuffer = null;
+        let soundOn = false;
+
+        try {
+          soundOn = sessionStorage.getItem("opus_sound") === "1";
+        } catch {
+          soundOn = false;
+        }
+
+        if (!AudioCtx) {
+          soundToggle.hidden = true;
+        }
+
+        function syncToggleUI() {
+          const label = soundOn
+            ? "Mute static TV audio"
+            : "Enable static TV audio";
+          soundToggle.setAttribute("aria-pressed", String(soundOn));
+          soundToggle.setAttribute("aria-label", label);
+          soundToggle.title = label;
+        }
+        syncToggleUI();
+
+        function initAudio() {
+          if (!AudioCtx || audioCtx) return;
+          audioCtx = new AudioCtx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+
+          const sampleRate = audioCtx.sampleRate;
+          const length = sampleRate * 3;
+          const noiseBuffer = audioCtx.createBuffer(1, length, sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          let b0 = 0,
+            b1 = 0,
+            b2 = 0;
+          for (let i = 0; i < length; i++) {
+            const white = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + white * 0.029;
+            b1 = 0.985 * b1 + white * 0.032;
+            b2 = 0.95 * b2 + white * 0.048;
+            data[i] = (b0 + b1 + b2 + white * 0.22) * 0.75;
+          }
+
+          const noiseSource = audioCtx.createBufferSource();
+          noiseSource.buffer = noiseBuffer;
+          noiseSource.loop = true;
+
+          const highpass = audioCtx.createBiquadFilter();
+          highpass.type = "highpass";
+          highpass.frequency.value = 450;
+
+          const lowpass = audioCtx.createBiquadFilter();
+          lowpass.type = "lowpass";
+          lowpass.frequency.value = 5200;
+
+          const staticGain = audioCtx.createGain();
+          staticGain.gain.value = 0.048;
+
+          noiseSource.connect(highpass);
+          highpass.connect(lowpass);
+          lowpass.connect(staticGain);
+          staticGain.connect(masterGain);
+          noiseSource.start();
+
+          const hum = audioCtx.createOscillator();
+          hum.type = "sine";
+          hum.frequency.value = 110;
+          const humGain = audioCtx.createGain();
+          humGain.gain.value = 0.0022;
+          hum.connect(humGain);
+          humGain.connect(masterGain);
+          hum.start();
+
+          const clickLen = Math.floor(sampleRate * 0.022);
+          clickBuffer = audioCtx.createBuffer(1, clickLen, sampleRate);
+          const clickData = clickBuffer.getChannelData(0);
+          for (let i = 0; i < clickLen; i++) {
+            const env = Math.pow(1 - i / clickLen, 2.5);
+            clickData[i] = (Math.random() * 2 - 1) * env;
+          }
+
+          if (soundOn) {
+            masterGain.gain.linearRampToValueAtTime(
+              1,
+              audioCtx.currentTime + 0.45,
+            );
+          }
+        }
+
+        function playKeyClick() {
+          if (
+            !audioCtx ||
+            !clickBuffer ||
+            !soundOn ||
+            audioCtx.state !== "running"
+          )
+            return;
+          const now = audioCtx.currentTime;
+          const src = audioCtx.createBufferSource();
+          src.buffer = clickBuffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.value = 2100 + Math.random() * 700;
+          filter.Q.value = 1.4;
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(masterGain);
+          src.start(now);
+        }
+
+        function setSoundState(on) {
+          soundOn = on;
+          try {
+            sessionStorage.setItem("opus_sound", on ? "1" : "0");
+          } catch {
+            // Storage blocked: preference stays local to this page view
+          }
+          syncToggleUI();
+
+          if (!audioCtx || !masterGain) return;
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+
+          if (on) {
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            masterGain.gain.linearRampToValueAtTime(1, now + 0.2);
+          } else {
+            masterGain.gain.linearRampToValueAtTime(0, now + 0.18);
+          }
+        }
+
+        soundToggle.addEventListener("click", () => {
+          if (!audioCtx) initAudio();
+          setSoundState(!soundOn);
+        });
+
+        document.addEventListener("visibilitychange", () => {
+          if (!audioCtx) return;
+          if (document.hidden) {
+            audioCtx.suspend();
+          } else if (soundOn) {
+            audioCtx.resume();
+          }
+        });
+
+        const message = "Order in the chamber.";
+        let charIndex = 0;
+
+        function typeNextChar() {
+          if (charIndex < message.length) {
+            const ch = message.charAt(charIndex);
+            typewriterText.textContent += ch;
+            if (ch !== " ") playKeyClick();
+            charIndex++;
+            setTimeout(typeNextChar, 85);
+          } else {
+            chamberCtaWrap.classList.add("visible");
+          }
+        }
+
+        let unfolded = false;
+
+        function unfold() {
+          if (unfolded) return;
+          unfolded = true;
+          if (soundOn) initAudio();
+          document.body.classList.add("unfolded");
+          entryScreen.classList.add("unfolded");
+          entryScreen.disabled = true;
+          teaserBox.inert = false;
+          soundToggle.inert = false;
+          teaserBox.classList.add("revealed");
+
+          const enterLink = chamberCtaWrap.querySelector("a");
+          if (prefersReducedMotion) {
+            typewriterText.textContent = message;
+            chamberCtaWrap.classList.add("visible");
+            if (enterLink) enterLink.focus();
+          } else {
+            teaserBox.focus();
+            setTimeout(typeNextChar, 650);
+          }
+        }
+
+        entryScreen.addEventListener("click", unfold);
+
+        let lightX = 0;
+        let lightY = 0;
+        let frameRequested = false;
+
+        function moveFlashlight(x, y) {
+          lightX = x;
+          lightY = y;
+          if (frameRequested) return;
+          frameRequested = true;
+          requestAnimationFrame(() => {
+            document.body.style.setProperty("--mouse-x", `${lightX}px`);
+            document.body.style.setProperty("--mouse-y", `${lightY}px`);
+            frameRequested = false;
+          });
+        }
+
+        document.addEventListener(
+          "mousemove",
+          (e) => {
+            moveFlashlight(e.clientX, e.clientY);
+          },
+          { passive: true },
+        );
+
+        function handleTouch(e) {
+          if (e.touches[0]) {
+            moveFlashlight(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }
+
+        document.addEventListener("touchstart", handleTouch, { passive: true });
+        document.addEventListener("touchmove", handleTouch, { passive: true });
+
+        document.addEventListener("focusin", (e) => {
+          if (
+            !unfolded ||
+            (!e.target.closest(".teaser-box") && e.target !== soundToggle)
+          )
+            return;
+          const rect = e.target.getBoundingClientRect();
+          moveFlashlight(
+            rect.left + rect.width / 2,
+            rect.top + rect.height / 2,
+          );
+        });
+      })();
+    </script>
+  </body>
+</html>
